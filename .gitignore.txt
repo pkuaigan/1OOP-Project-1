@@ -1,0 +1,18 @@
+# Compiled files
+*.class
+*.jar
+
+# Build output
+out/
+bin/
+target/
+build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Windows
+Thumbs.db
+desktop.ini
