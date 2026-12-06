@@ -6,10 +6,11 @@
 
 public class Room {
     // TODO: declare fields for name, description, symbol and position. ✔
-    String name;
-    String description;
-    char symbol;
-    Position position;
+    private String name;
+    private String description;
+    private char symbol;
+    private Position position;
+    private boolean visited = false;
 
     public Room(String name, String description, char symbol, Position position) {
         // TODO: initialise the room's fields. ✔
@@ -38,5 +39,14 @@ public class Room {
     public Position getPosition() {
         // TODO: return the room's Position object. ✔
         return position;
+    }
+
+
+    public boolean isVisited() { 
+        return visited;
+    }
+
+    public void markVisited() {
+        visited = true;
     }
 }
