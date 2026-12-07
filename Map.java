@@ -29,7 +29,7 @@ public class Map {
 
     public void placeRoom(Position pos, char symbol) {
         // TODO: place a room symbol at the given position. ✔
-        map[pos.getY()][pos.getX()] = symbol;
+        map[pos.y][pos.x] = symbol;
     }
 
     public String display() {
@@ -39,7 +39,7 @@ public class Map {
             for (int i; i < width; i++) {
                 mapOutput += map[i][j] + " ";
             }
-            mapOutput += "\n"
+            mapOutput += "\n";
         }
 
         return mapOutput;
