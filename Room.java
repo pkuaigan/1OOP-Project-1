@@ -4,49 +4,62 @@
  */
 
 
+import java.util.LinkedHashMap;
+ 
 public class Room {
-    // TODO: declare fields for name, description, symbol and position. ✔
     private String name;
     private String description;
     private char symbol;
     private Position position;
     private boolean visited = false;
-
+ 
+    private LinkedHashMap<String, Room> exits = new LinkedHashMap<>();
+    private Inventory items = new Inventory();
+ 
     public Room(String name, String description, char symbol, Position position) {
-        // TODO: initialise the room's fields. ✔
         this.name = name;
         this.description = description;
         this.symbol = symbol;
-        this.position = position;  
-
+        this.position = position;
     }
-
+ 
     public String getName() {
-        // TODO: return the room's name. ✔
         return name;
     }
-
+ 
     public String getDescription() {
-        // TODO: return the room's description. ✔
         return description;
     }
-
+ 
     public char getSymbol() {
-        // TODO: return the map symbol for this room. ✔
         return symbol;
     }
-
+ 
     public Position getPosition() {
-        // TODO: return the room's Position object. ✔
         return position;
     }
-
-
-    public boolean isVisited() { 
+ 
+    public boolean isVisited() {
         return visited;
     }
-
+ 
     public void markVisited() {
         visited = true;
+    }
+ 
+    public void setExit(String direction, Room room) {
+        exits.put(direction, room);
+    }
+ 
+    public Room getExit(String direction) {
+        return exits.get(direction);   // null if there's no door that way
+    }
+ 
+    public String getExitList() {
+        return String.join(", ", exits.keySet());
+    }
+ 
+    public Inventory getItems() {
+        return items;
     }
 }

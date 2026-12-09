@@ -5,23 +5,33 @@
 public class Score {
     // Required constant: do not rename it or change its value.
     private final int PUZZLE_VALUE = 10;
-
-    // TODO: add fields for the starting score, rooms visited and puzzles solved.
-
+ 
+    private int startingScore;
+    private int roomsVisited;
+    private int puzzlesSolved;
+    private int penalties;   // NEW: the King getting angry, strawberry cake, etc.
+ 
     public Score(int startingScore) {
-        // TODO: record the starting score and initialise counts.
+        this.startingScore = startingScore;
+        roomsVisited = 0;
+        puzzlesSolved = 0;
+        penalties = 0;
     }
-
+ 
     public void visitRoom() {
-        // TODO: update the number of rooms visited.
+        roomsVisited++;
     }
-
+ 
     public void solvePuzzle() {
-        // TODO: update the number of puzzles solved.
+        puzzlesSolved++;
     }
-
+ 
+    public void addPenalty(int points) {
+        penalties += points;
+    }
+ 
     public double getScore() {
-        // TODO: starting score - rooms visited + puzzles solved * PUZZLE_VALUE.
-        return 0.0;
+        return startingScore - roomsVisited + puzzlesSolved * PUZZLE_VALUE - penalties;
     }
 }
+ 
