@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class Game {
     private static final int STARTING_SCORE = 100;
-    private static final int MAX_MOVES = 80;    
+    private static final int MAX_MOVES = 40;    
     private static final int KING_PENALTY = 5;        // every time the player walks past the King with no cake
     private static final int STRAWBERRY_PENALTY = 30; // penalty for giving the king a strawberry cake
     private static final int THRONE_PENALTY = 20;     // penalty for sitting on the King's throne
@@ -124,23 +124,33 @@ public class Game {
                 break;
 
             case "sleep": { 
-                sleep(); usesMove = false; // doesnt use move since the moves penalty is 5 
+                sleep();
+                usesMove = false; // doesnt use move since the moves penalty is 5 
                 break;
             } 
             case "inventory", "i": {
-                showInventory(); usesMove = false;
+                showInventory();
+                usesMove = false;
                 break;
             }
             case "map", "m": {
-                showMap(); usesMove = false;
+                showMap();
+                usesMove = false;
                 break;
             }
             case "help": {
-                printHelp(); usesMove = false;
+                printHelp();
+                usesMove = false;
+                break;
+            }
+            case "score": {
+                showScore();
+                usesMove = false;
                 break;
             }
             case "quit": {
-                running = false; usesMove = false;
+                running = false;
+                usesMove = false;
                 break;
             }
             default: {
@@ -611,6 +621,10 @@ public class Game {
         } else {
             System.out.println("You're carrying: " + inventory.displayInventory().trim());
         }
+    }
+
+    private void showScore() {
+        System.out.println("Current score: " + (int) score.getScore());
     }
 
     private void showMap() {
