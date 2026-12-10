@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 public class Game {
     private static final int STARTING_SCORE = 100;
-    private static final int MAX_MOVES = 80;          
+    private static final int MAX_MOVES = 80;    
     private static final int KING_PENALTY = 5;        // every time the player walks past the King with no cake
     private static final int STRAWBERRY_PENALTY = 30; // penalty for giving the king a strawberry cake
     private static final int THRONE_PENALTY = 20;     // penalty for sitting on the King's throne
@@ -83,27 +83,70 @@ public class Game {
 
         boolean usesMove = true;
         switch (verb) {
-            case "go", "walk" -> go(noun);
-            case "n", "s", "e", "w", "north", "south", "east", "west" -> go(verb);
-            case "look" -> look(noun);
-            case "take", "grab" -> take(noun);
-            case "open" -> open(noun);
-            case "move", "search" -> search(noun);
-            case "use" -> use(noun);
-            case "unlock" -> use("key");
-            case "read" -> read(noun);
-            case "sit" -> sit();
-            case "talk" -> talk();
-            case "give" -> give(noun);
-            case "sleep" -> { sleep(); usesMove = false; } // doesnt use move since the moves penalty is 5 
-            case "bake" -> bake();
-            case "inventory", "i" -> { showInventory(); usesMove = false; }
-            case "map", "m" -> { showMap(); usesMove = false; }
-            case "help" -> { printHelp(); usesMove = false; }
-            case "quit" -> { running = false; usesMove = false; }
-            default -> {
+            case "go", "walk":
+                go(noun);
+                break;
+            case "n", "s", "e", "w", "north", "south", "east", "west":
+                go(verb);
+                break;
+            case "look":
+                look(noun);
+                break;
+            case "take", "grab":
+                take(noun);
+                break;
+            case "open":
+                open(noun);
+                break;
+            case "move", "search":
+                search(noun);
+                break;
+            case "use":
+                use(noun);
+                break;
+            case "unlock":
+                use("key");
+                break;
+            case "read":
+                read(noun);
+                break;
+            case "sit":
+                sit();
+                break;
+            case "talk":
+                talk();
+                break;
+            case "give":
+                give(noun);
+                break;
+            case "bake":
+                bake();
+                break;
+
+            case "sleep": { 
+                sleep(); usesMove = false; // doesnt use move since the moves penalty is 5 
+                break;
+            } 
+            case "inventory", "i": {
+                showInventory(); usesMove = false;
+                break;
+            }
+            case "map", "m": {
+                showMap(); usesMove = false;
+                break;
+            }
+            case "help": {
+                printHelp(); usesMove = false;
+                break;
+            }
+            case "quit": {
+                running = false; usesMove = false;
+                break;
+            }
+            default: {
                 System.out.println("I don't know how to '" + verb + "'. Type 'help' for commands.");
                 usesMove = false;
+                break;
             }
         }
         if (usesMove) {
@@ -121,21 +164,21 @@ public class Game {
         //        throne    throne      conservatory      .
         //        library   great hall  kitchen     .
         //        study     .           pantry      .
-        //        cellar    .           .           .
+        //        cellar     .                       .
 
         
 
         henhouse = new Room("Henhouse",
-                "It smells. Hens cluck everywhere. One fat hen sits firmly on an egg.",
+                "It stinks. Hens cluck around everywhere, you notice one especially fat hen sitting firmly on an egg.",
                 'h', new Position(3, 0));
         garden = new Room("Garden",
                 "Neat rows of vegetables. A wooden box sits by the path. A henhouse is to the east.",
                 'G', new Position(2, 0));
         throneRoom = new Room("Throne Room",
-                "A gilded throne sits on a raised platform. It looks VERY comfortable. A guard lurks in the corner.",
+                "A butter-coloured golden throne sits on a raised platform. It looks VERY comfortable. A guard lurks in the corner.",
                 'T', new Position(0, 1));   // also fills (1, 1) - see placeOnMap()
         conservatory = new Room("The Conservatory",
-                "A glass-roofed room full of potted plants and ferns, warm and damp. The Gardener sits in a wicker chair with his muddy boots up on a plant pot.",
+                "A glass-roofed room full of potted plants and ferns. The Gardener sits in a wicker chair with his boots up.",
                 'C', new Position(2, 1));
         library = new Room("Library",
                 "Shelves of dusty books line the walls. A grand painting of the King hangs slightly crooked.",
@@ -177,7 +220,7 @@ public class Game {
         study.setExit("south", cellar);
         cellar.setExit("north", study);
 
-        // items lying around from the start (others get revealed by puzzles)
+        // items lying around from the start that dont require puzzles
         library.getItems().addItem(new Item("book", "A thick leather book titled 'Weeds and Why I Hate Them'. Exactly the Gardener's kind of reading."));
         pantry.getItems().addItem(new Item("sugar", "A bag of caster sugar."));
     }
@@ -234,7 +277,7 @@ public class Game {
         }
     }
 
-    // draws a room on the map, filling both cells if it's the throne room
+    // draws a room on the map,, two spaces for throne room to fix the connection issue
     private void placeOnMap( Room room, char symbol ) {
         map.placeRoom(room.getPosition(), symbol);
         if (room == throneRoom) {
@@ -252,7 +295,7 @@ public class Game {
         }
     }
 
-    // ---------------------------------------------------------------- actions
+    // actions
 
     private void look( String noun ) {
         if (noun.isEmpty() || noun.equals("around")) {
@@ -433,7 +476,7 @@ public class Game {
         System.out.println("He drags you down the stairs and hurls you into the cellar. (-"
                 + THRONE_PENALTY + " points)");
         score.addPenalty(THRONE_PENALTY);
-        cellarEscaped = false;   // they bolt it again behind you
+        cellarEscaped = false;   
         timesSlept = 0;
         enterRoom(cellar);
     }
@@ -551,7 +594,7 @@ public class Game {
         running = false;
     }
 
-    // ---------------------------------------------------------------- display
+    // display commands
 
     private void describeRoom() {
         System.out.println("\n== " + currentRoom.getName() + " ==");
